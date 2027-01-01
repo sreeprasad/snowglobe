@@ -5,6 +5,10 @@ Snowglobe is a budget and subscription tracker backed by SQLite that forks itsel
 Live app (no login needed): https://control--snowglobe-base--default--sreeprasad-govindankutty.sprites.app  
 Demo video: https://youtu.be/OIuAGbvggUM
 
+<img width="3808" height="1834" alt="Screenshot 2026-12-31 at 21 50 52" src="https://github.com/user-attachments/assets/c20a983b-76f7-4ab1-b373-bbeb0fcaaf63" />
+
+
+
 ## The 3 live Sprites
 
 - Base (consumer wallet): https://snowglobe-base-caupj.sprites.app
