@@ -2,6 +2,10 @@
 
 Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/) using Fly.io Sprites and the Pinecone Documents API.
 
+
+<img width="3808" height="1834" alt="Screenshot 2026-12-31 at 21 50 52" src="https://github.com/user-attachments/assets/5c038641-58e8-46f2-b35a-a59d71106aa4" />
+
+
 Snowglobe is a personal budget and subscription tracker backed by SQLite that forks itself into 3 independent Fly.io Sprites. Each Sprite runs its own isolated database and public HTTPS URL, and all 3 Sprites coordinate through a shared Pinecone Swarm Message Board with no API keys stored on any VM.
 
 ## Live Demo & Video
@@ -29,7 +33,7 @@ Forking a live full-stack app together with its SQLite database into 3 independe
 - **No secrets on disk:** Each Sprite discovers the Pinecone Sprites Connector via `sprite-env connectors find pinecone` and sends requests through `http://sprite.internal/v1/gateway/pinecone/<id>/indexes/snowglobe-swarm/...`. No Pinecone API keys are stored on any VM.
 - **Idle sleep and wake:** All 3 Sprites sleep automatically when idle and wake on incoming HTTP traffic.
 
-### Pinecone Documents API (`X-Pinecone-Api-Version: 2026-10`)
+### Pinecone Documents API
 
 Snowglobe uses a single managed Pinecone document index configured with both BM25 `full_text_search` (`body`) and hosted `llama-text-embed-v2` embeddings (`content`), queried with server-side Reciprocal Rank Fusion (RRF) across 5 namespaces:
 
