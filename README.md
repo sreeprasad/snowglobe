@@ -19,7 +19,7 @@ Snowglobe is a personal budget and subscription tracker backed by SQLite that fo
 3. Click a preset (such as **31-Day Billing Calendar** or **Hack-mas Ugly Sweater Roast**) and watch the Pinecone Swarm Message Board at the bottom as Fork A writes its verified SQLite migration to `ns:global-board` and Fork B reads it to reuse the migration while diverging on layout.
 4. Open **Pinecone RRF** inside any Sprite to compare exact merchant search (`AMZN*MKTP`) against semantic search (`forgotten streaming subscriptions`), or open **Semantic VM Checkpoint Reflog** to search and restore earlier checkpoints.
 
-## Architecture
+## Why This Is Built Specifically for Fly.io Sprites + Pinecone
 
 ### Fly.io Sprites (3 Sprites total)
 
