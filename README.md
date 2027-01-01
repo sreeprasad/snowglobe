@@ -39,7 +39,7 @@ Uses Pinecone's **2026-10 Documents API** (`X-Pinecone-Api-Version: 2026-10`) wi
 ## Run Locally (Zero Dependencies — Node 22 Built-In `node:sqlite`)
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/sreeprasad/snowglobe.git
 cd snowglobe
 npm run dev
 # Open http://127.0.0.1:3000
