@@ -13,11 +13,11 @@
 
 ---
 
-## 30-Second Judge Walkthrough
-1. Open the **[Live Control Room](https://control--snowglobe-base--default--sreeprasad-govindankutty.sprites.app)** — all 3 live `*.sprites.app` universes load side-by-side (or swipe tabs on mobile).
-2. Click **`⚡ KILL ALL ZOMBIES`** inside **Fork A (Bloomberg CFO Terminal)** — watch Fork A's annualized waste drop to `\$0.00` in its isolated SQLite DB while Base and Fork B remain completely untouched.
-3. Click any **1-Click Judge Demo** (e.g., **📅 31-Day Billing Calendar** or **🎄 Hack-mas Ugly Sweater Roast**) and watch the **🧠 Pinecone 2026-10 Swarm Message Board** stream live `☁️` reads/writes as `fork-a` publishes its verified SQLite migration to `ns:global-board` and `fork-b` adopts it while forcing UX divergence.
-4. Click **🔍 Pinecone RRF** inside any Sprite to run live BM25 + semantic hybrid search (`"AMZN*MKTP"` vs `"forgotten streaming subscriptions"`), or open **⏪ Semantic VM Checkpoint Reflog** to search and restore checkpoints by vibe or SQL table name.
+## Quick Walkthrough
+1. Open the **[Live Control Room](https://control--snowglobe-base--default--sreeprasad-govindankutty.sprites.app)** — all 3 live `*.sprites.app` universes load side-by-side (or swipeable tabs on mobile).
+2. Click **`KILL ALL ZOMBIES`** inside **Fork A (Bloomberg CFO Terminal)** — Fork A's annualized waste drops to `$0.00` in its isolated SQLite database while Base and Fork B remain untouched.
+3. Click a preset (such as **31-Day Billing Calendar** or **Hack-mas Ugly Sweater Roast**) and watch the **Pinecone 2026-10 Swarm Message Board** stream live reads and writes as `fork-a` publishes its verified SQLite migration to `ns:global-board` and `fork-b` adopts it while diverging on layout.
+4. Open **Pinecone RRF** inside any Sprite to compare exact merchant search (`"AMZN*MKTP"`) against semantic search (`"forgotten streaming subscriptions"`), or open **Semantic VM Checkpoint Reflog** to search and restore checkpoints by layout or SQL table name.
 
 ---
 
