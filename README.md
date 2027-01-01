@@ -2,8 +2,9 @@
 
 **Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/)** · **Fly.io Sprites + Pinecone 2026-10 Documents API**
 
-### 🌐 Live Public Demo (Zero Login Required — Runs on 3 Live Fly.io Sprites)
+### 🌐 Live Public Demo & Video (Zero Login Required — Runs on 3 Live Fly.io Sprites)
 - **Control Room PWA (Start Here):** https://control--snowglobe-base--default--sreeprasad-govindankutty.sprites.app
+- **Video Walkthrough (YouTube):** https://youtu.be/OIuAGbvggUM
 - **Universe 1 · Base Sprite (Light Consumer Wallet):** https://snowglobe-base-caupj.sprites.app
 - **Universe 2 · Fork A (Bloomberg CFO Terminal):** https://snowglobe-fork-a-caupj.sprites.app
 - **Universe 3 · Fork B (Neon Plum Kanban / Calendar / Ugly Sweater):** https://snowglobe-fork-b-caupj.sprites.app
