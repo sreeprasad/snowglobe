@@ -21,6 +21,8 @@ Snowglobe is a personal budget and subscription tracker backed by SQLite that fo
 
 ## Why This Is Built Specifically for Fly.io Sprites + Pinecone
 
+Forking a live full-stack app together with its SQLite database into 3 independent public HTTPS environments that auto-sleep when idle and never hold API keys on disk would normally require stitching together custom microVM orchestration, copy-on-write storage, dynamic TLS routing, and an external secrets proxy. Fly.io Sprites provides all four natively, and Pinecone's Documents API lets the forked VMs coordinate directly without a separate broker or embedding pipeline.
+
 ### Fly.io Sprites (3 Sprites total)
 
 - **Forking full-stack state:** `fly sprites fork` clones the filesystem, SQLite database, and managed `http` service (port `8080`) into independent Sprites, each exposed on its own public `*.sprites.app` HTTPS URL.
