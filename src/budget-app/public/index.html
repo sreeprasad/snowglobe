@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snowglobe Budget Sprite</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    /* =====================================================================
+       THEME 1 (BASE / ORIGINAL): Crisp Light Consumer Finance App (Apple Wallet feel)
+       ===================================================================== */
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf2f8;
+      --border: #dce5f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --danger: #dc2626;
+      --ok: #059669;
+      --warn: #d97706;
+      --radius: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* =====================================================================
+       THEME 2 (FORK A · CFO AUDIT): Jet-Black Bloomberg / Wall-Street Terminal
+       ===================================================================== */
+    body.theme-cfo-audit {
+      --bg: #040806;
+      --surface: #09120e;
+      --surface-2: #0e1c15;
+      --border: #19382a;
+      --text: #e6fff2;
+      --muted: #6ea88b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ff4d4f;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 4px;
+      --font: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* =====================================================================
+       THEME 3 (FORK B · KANBAN): Midnight Plum / Neon Magenta Studio
+       ===================================================================== */
+    body.theme-kanban-triage {
+      --bg: #140824;
+      --surface: #1e0f36;
+      --surface-2: #2b164d;
+      --border: rgba(244, 114, 182, 0.25);
+      --text: #fdf4ff;
+      --muted: #c4a4e8;
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --danger: #fb7185;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #1b0b30 0%, #0d0517 100%);
+    }
+
+    /* =====================================================================
+       THEME 4 (FORK B · BILLING CALENDAR): Deep Indigo & Warm Sunset Planner
+       ===================================================================== */
+    body.theme-billing-calendar {
+      --bg: #0f1229;
+      --surface: #171c3d;
+      --surface-2: #222957;
+      --border: rgba(165, 180, 252, 0.22);
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --danger: #f87171;
+      --ok: #34d399;
+      --warn: #facc15;
+      --radius: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #2e1f5e 0%, #0f1229 60%);
+    }
+
+    /* =====================================================================
+       THEME 5 (FORK B · HACK-MAS UGLY SWEATER): Gloriously Tacky Knitted Wool
+       ===================================================================== */
+    body.theme-ugly-sweater {
+      --bg: #14532d;
+      --surface: rgba(22, 46, 28, 0.94);
+      --surface-2: rgba(127, 29, 29, 0.55);
+      --border: #facc15;
+      --text: #fefce8;
+      --muted: #fde047;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.28);
+      --danger: #ff4444;
+      --ok: #4ade80;
+      --warn: #facc15;
+      --radius: 12px;
+      --font: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      background-color: #14532d;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(220,38,38,0.34) 0 12px, transparent 12px 24px),
+        repeating-linear-gradient(-45deg, rgba(250,204,21,0.20) 0 10px, transparent 10px 20px);
+      border: 6px dashed #ef4444;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.4;
+      padding: 12px;
+      min-height: 100vh;
+    }
+
+    .sweater-lights {
+      display: none;
+      justify-content: space-around;
+      padding: 2px 0 8px;
+      font-size: 15px;
+      animation: blinkLights 0.9s infinite alternate;
+    }
+    body.theme-ugly-sweater .sweater-lights { display: flex; }
+    @keyframes blinkLights {
+      0% { filter: drop-shadow(0 0 6px #ef4444); transform: translateY(0); }
+      100% { filter: drop-shadow(0 0 8px #facc15); transform: translateY(-2px); }
+    }
+
+    /* Compact View Switcher inside each Universe so Hero fills 100% above the fold! */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .sub-tab {
+      flex: 1;
+      text-align: center;
+      padding: 5px 6px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .sub-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    body.theme-ugly-sweater .card {
+      border: 2px dotted #facc15;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: calc(var(--radius) * 0.65);
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    body.theme-cfo-audit button { color: #02120a; }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    button.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+    }
+    button.ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    input, select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+    }
+    input:focus { border-color: var(--accent); }
+
+    .bar-track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .bar-fill.over { background: var(--danger); }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row-item:last-child { border-bottom: none; }
+
+    /* Base Wallet Hero */
+    .wallet-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .wallet-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .wallet-ring-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      display: grid;
+      place-items: center;
+    }
+
+    /* CFO Terminal Alert Hero */
+    .cfo-alert {
+      background: linear-gradient(90deg, rgba(255, 77, 79, 0.22), rgba(9, 18, 14, 0.95));
+      border: 1px solid #ff4d4f;
+      border-left: 4px solid #ff4d4f;
+      padding: 12px;
+      border-radius: 4px;
+    }
+    .cfo-big-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ff6b6b;
+      letter-spacing: -0.03em;
+      margin: 2px 0 6px;
+    }
+    .cfo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .cfo-table th {
+      text-align: left;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 4px 6px;
+      font-size: 9.5px;
+      text-transform: uppercase;
+    }
+    .cfo-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(25, 56, 42, 0.6);
+    }
+
+    /* Kanban Studio */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .kanban-col {
+      background: rgba(15, 6, 28, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px;
+    }
+    .kanban-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px;
+      margin-bottom: 6px;
+    }
+    .radar-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    /* Calendar Heat Grid */
+    .cal-header-wave {
+      background: linear-gradient(135deg, #4f46e5, #c026d3);
+      border-radius: 14px;
+      padding: 12px;
+      color: #fff;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-day {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      min-height: 46px;
+      font-size: 9.5px;
+    }
+    .cal-day.hit-med {
+      background: rgba(251, 146, 60, 0.22);
+      border-color: #fb923c;
+    }
+    .cal-day.hit-high {
+      background: rgba(248, 113, 113, 0.30);
+      border-color: #f87171;
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.28);
+    }
+    .cal-num { font-weight: 800; color: var(--muted); font-size: 9px; }
+    .cal-chip {
+      margin-top: 2px;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Ugly Sweater Hero */
+    .sweater-hero {
+      background: repeating-linear-gradient(90deg, #991b1b 0 18px, #166534 18px 36px);
+      border: 3px solid #facc15;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      color: #fefce8;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px;
+    }
+    .chip {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .search-hit {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+    .badge-tag {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="sweater-lights">🔴 🟢 🟡 ❄️ 🎄 ⛄ 🔴 🟢 🟡 ❄️ 🎄</div>
+
+  <div class="top-bar">
+    <div class="brand-title">
+      <span id="variantLabel">Budget Tracker</span>
+      <span class="mode-pill" id="layoutBadge">dashboard</span>
+    </div>
+    <span style="font-size:10px; color:var(--muted); font-family:monospace;" id="spritePill">base</span>
+  </div>
+
+  <!-- Compact Sub-View Tabs so the unique Mutated Hero fills 100% of the viewport above the fold! -->
+  <div class="sub-tabs">
+    <button class="sub-tab active" data-sub="hero">✨ Live View</button>
+    <button class="sub-tab" data-sub="search">🔍 Pinecone RRF</button>
+    <button class="sub-tab" data-sub="add">+ Add Expense</button>
+    <button class="sub-tab" data-sub="schema">🗄️ SQLite</button>
+  </div>
+
+  <!-- TAB 1: UNIQUE MUTATED HERO EXPERIENCE (100% ABOVE THE FOLD!) -->
+  <div id="panel-hero" class="stack"></div>
+
+  <!-- TAB 2: PINECONE 2026-10 HYBRID RRF SEARCH -->
+  <div id="panel-search" class="stack" style="display:none;">
+    <div class="card">
+      <div class="section-title">
+        <span>Pinecone 2026-10 Hybrid RRF Search</span>
+        <span id="pineconeModeBadge" style="color:var(--accent)">Docs API</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input id="searchInput" placeholder='Try "forgotten streaming" or exact "AMZN*MKTP"...' />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div class="chip-row">
+        <span class="chip" data-q="forgotten streaming subscriptions">forgotten streaming</span>
+        <span class="chip" data-q="AMZN*MKTP">exact: AMZN*MKTP</span>
+        <span class="chip" data-q="late night impulse food">late-night impulse food</span>
+        <span class="chip" data-q="AWS idle cloud">idle cloud burn</span>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ADD LIVE EXPENSE TO ISOLATED SQLITE -->
+  <div id="panel-add" class="stack" style="display:none;">
+    <div class="card">
+      <div class="section-title">
+        <span>Write to This Sprite's Isolated SQLite DB</span>
+        <span style="color:var(--ok)">Independent</span>
+      </div>
+      <form id="addTxForm" class="stack">
+        <input id="txName" placeholder="Expense name (e.g. Matcha Latte)" required />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <select id="txCat">
+            <option>Food & Coffee</option>
+            <option>Shopping</option>
+            <option>Subscriptions</option>
+            <option>Cloud & Dev</option>
+            <option>Health & Fitness</option>
+            <option>Travel & Rides</option>
+          </select>
+          <input id="txAmt" type="number" step="0.01" placeholder="$12.50" required />
+        </div>
+        <button type="submit">+ Save Expense to This Universe Only</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="section-title"><span>Recent Transactions in This SQLite DB</span></div>
+      <div id="txList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: LIVE SQLITE SCHEMA & MIGRATION PROOF -->
+  <div id="panel-schema" class="stack" style="display:none;">
+    <div class="card">
+      <div class="section-title">
+        <span>Live SQLite Schema</span>
+        <span id="migCount" style="color:var(--accent)">0 migrations</span>
+      </div>
+      <div id="schemaDetails" style="font-family:monospace; font-size:11px; white-space:pre-wrap; color:var(--muted);"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span>Applied Migration Log</span></div>
+      <div id="migDetails" style="font-family:monospace; font-size:10.5px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentState = null;
+
+    function fmt(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function fetchState() {
+      const res = await fetch('/api/state');
+      currentState = await res.json();
+      render(currentState);
+    }
+
+    async function toggleSub(id) {
+      await fetch('/api/subscriptions/' + encodeURIComponent(id) + '/toggle', { method: 'POST' });
+      await fetchState();
+    }
+
+    async function killAllZombies() {
+      await fetch('/api/subscriptions/kill-zombies', { method: 'POST' });
+      await fetchState();
+    }
+
+    function render(s) {
+      const cfg = s.config || {};
+      const layout = cfg.layout_mode || 'dashboard';
+      const themeClass = cfg.sweater_mode === 'true' ? 'theme-ugly-sweater' : `theme-${layout}`;
+      document.body.className = themeClass;
+
+      document.getElementById('variantLabel').textContent = cfg.variant_label || 'Personal Budget';
+      document.getElementById('layoutBadge').textContent = layout;
+      document.getElementById('spritePill').textContent = s.spriteName || s.spriteId;
+      document.getElementById('pineconeModeBadge').textContent =
+        s.pinecone?.mode === 'sprites-connector'
+          ? '🔌 Sprites Connector · 0 keys'
+          : s.pinecone?.mode === 'direct-api'
+            ? '☁️ Pinecone Cloud 2026-10'
+            : '🧪 Local RRF Sim';
+
+      const hero = document.getElementById('panel-hero');
+      if (layout === 'cfo-audit') {
+        hero.innerHTML = renderCfoTerminal(s);
+      } else if (layout === 'kanban-triage') {
+        hero.innerHTML = renderKanbanStudio(s);
+      } else if (layout === 'billing-calendar') {
+        hero.innerHTML = renderCalendarPlanner(s);
+      } else if (layout === 'ugly-sweater' || cfg.sweater_mode === 'true') {
+        hero.innerHTML = renderUglySweater(s);
+      } else {
+        hero.innerHTML = renderBaseWallet(s);
+      }
+
+      hero.querySelectorAll('[data-toggle-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleSub(btn.dataset.toggleSub));
+      });
+      const killAllBtn = hero.querySelector('#killAllZombiesBtn');
+      if (killAllBtn) killAllBtn.addEventListener('click', killAllZombies);
+
+      // Transactions list
+      document.getElementById('txList').innerHTML = s.transactions.slice(0, 8).map((t) => `
+        <div class="row-item">
+          <div>
+            <div style="font-weight:700">${esc(t.clean_name)}</div>
+            <div style="font-size:10px; color:var(--muted)">${esc(t.date)} · <code>${esc(t.merchant)}</code></div>
+          </div>
+          <strong>${fmt(t.amount)}</strong>
+        </div>
+      `).join('');
+
+      // Schema & migrations
+      document.getElementById('migCount').textContent = `${(s.migrations || []).length} migration(s)`;
+      document.getElementById('schemaDetails').textContent = Object.entries(s.schema || {})
+        .map(([t, cols]) => `${t}\n  └ ${cols.join(', ')}`)
+        .join('\n\n');
+      document.getElementById('migDetails').innerHTML = (s.migrations || []).length
+        ? s.migrations.map((m) => `
+            <div style="padding:5px 0; border-bottom:1px solid var(--border);">
+              <strong style="color:${m.status === 'applied' ? 'var(--ok)' : 'var(--danger)'}">[${esc(m.status)}]</strong>
+              ${esc(m.description)}
+            </div>
+          `).join('')
+        : '<span style="color:var(--muted)">Baseline schema — no migrations applied yet.</span>';
+    }
+
+    function renderSavingsGoalsCompact(s) {
+      if (!s.extraSavingsGoals?.length) return '';
+      return `
+        <div class="card">
+          <div class="section-title">
+            <span>SQLite Migrated: savings_goals (${s.extraSavingsGoals.length})</span>
+            <span style="color:var(--ok)">NEW TABLE</span>
+          </div>
+          ${s.extraSavingsGoals.map((g) => {
+            const pct = Math.min(100, Math.round((g.saved_amount / Math.max(1, g.target_amount)) * 100));
+            return `
+              <div style="margin-bottom:7px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+                  <span>${esc(g.title)}</span>
+                  <span style="color:var(--ok)">${fmt(g.saved_amount)} / ${fmt(g.target_amount)}</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--ok)"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 1: CLEAN LIGHT CONSUMER WALLET (Base Original)
+       ===================================================================== */
+    function renderBaseWallet(s) {
+      const m = s.metrics;
+      const pct = Math.min(100, Math.round((m.totalSpend / Math.max(1, m.totalBudget)) * 100));
+      return `
+        <div class="wallet-hero">
+          <div class="wallet-ring" style="background:conic-gradient(#38bdf8 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);">
+            <div class="wallet-ring-inner">${pct}%</div>
+          </div>
+          <div>
+            <div style="font-size:11px; opacity:0.85; font-weight:600;">DECEMBER SPENDING</div>
+            <div style="font-size:23px; font-weight:900; letter-spacing:-0.03em;">${fmt(m.totalSpend)}</div>
+            <div style="font-size:11px; opacity:0.9;">Budget cap ${fmt(m.totalBudget)} · ${m.activeSubsCount} active subscriptions</div>
+          </div>
+        </div>
+
+        ${renderSavingsGoalsCompact(s)}
+
+        <div class="card">
+          <div class="section-title"><span>Monthly Category Budgets</span><span>Light Baseline</span></div>
+          ${s.categoryBreakdown.map((c) => `
+            <div style="margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+                <span style="font-weight:700">${esc(c.category)}</span>
+                <span style="color:${c.overBudget ? 'var(--danger)' : 'var(--muted)'}">${fmt(c.spent)} / ${fmt(c.limit)}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${c.overBudget ? 'over' : ''}" style="width:${Math.min(100, c.pct)}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Subscriptions (${m.activeSubsCount} Active)</span><span>${fmt(m.monthlySubsTotal)}/mo</span></div>
+          ${s.subscriptions.map((sub) => `
+            <div class="row-item">
+              <div>
+                <div style="font-weight:700">${esc(sub.name)}</div>
+                <div style="font-size:10px; color:var(--muted)">Bills Day ${sub.billing_day} · ${sub.status}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px;">
+                <strong>${fmt(sub.amount)}</strong>
+                <button class="${sub.status === 'active' ? 'danger' : 'ok'}" data-toggle-sub="${esc(sub.id)}">
+                  ${sub.status === 'active' ? 'Cancel' : 'Restore'}
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 2: BLOOMBERG CFO AUDIT TERMINAL (Fork A — Pragmatic CFO)
+       ===================================================================== */
+    function renderCfoTerminal(s) {
+      const m = s.metrics;
+      const zombies = s.subscriptions.filter((x) => x.status === 'active' && x.last_used_days_ago >= 30);
+      return `
+        <div class="cfo-alert">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:10px; color:#ff9e9e; font-weight:800;">[CFO AUDIT TERMINAL · ANNUALIZED LEAKAGE]</div>
+              <div class="cfo-big-num">${fmt(m.potentialYearlySavings)} / YR</div>
+              <div style="font-size:10.5px; color:var(--muted);">
+                ${zombies.length} zombie sub(s) ≥30d idle · Burn rate: ${fmt(m.monthlySubsTotal)}/mo
+              </div>
+            </div>
+            ${zombies.length > 0
+              ? `<button id="killAllZombiesBtn" style="background:#ff4d4f; color:#fff; padding:9px 11px;">⚡ KILL ALL ${zombies.length} ZOMBIES</button>`
+              : `<span style="color:var(--ok); font-weight:900; font-size:12px;">✓ ZERO WASTE</span>`}
+          </div>
+        </div>
+
+        ${renderSavingsGoalsCompact(s)}
+
+        <div class="card">
+          <div class="section-title"><span>SUBSCRIPTION ROI LEDGER</span><span>SORTED BY IDLE</span></div>
+          <table class="cfo-table">
+            <thead>
+              <tr><th>SERVICE</th><th>IDLE</th><th>$/YR</th><th>CMD</th></tr>
+            </thead>
+            <tbody>
+              ${[...s.subscriptions].sort((a, b) => b.last_used_days_ago - a.last_used_days_ago).map((sub) => `
+                <tr style="opacity:${sub.status === 'cancelled' ? 0.45 : 1}">
+                  <td>
+                    <div style="font-weight:800; color:${sub.last_used_days_ago >= 30 && sub.status === 'active' ? '#ff6b6b' : 'var(--text)'}">${esc(sub.name)}</div>
+                    <div style="font-size:9px; color:var(--muted)">${esc(sub.merchant_code)}</div>
+                  </td>
+                  <td style="color:${sub.last_used_days_ago >= 30 ? '#ff6b6b' : 'var(--ok)'}; font-weight:700;">${sub.last_used_days_ago}d</td>
+                  <td style="font-weight:800;">${fmt(sub.amount * 12)}</td>
+                  <td>
+                    <button class="${sub.status === 'active' ? 'danger' : 'ok'}" style="padding:3px 7px; font-size:10px;" data-toggle-sub="${esc(sub.id)}">
+                      ${sub.status === 'active' ? 'KILL' : 'REVIVE'}
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 3: NEON KANBAN TRIAGE & IMPULSE RADAR (Fork B — Diverged!)
+       ===================================================================== */
+    function renderKanbanStudio(s) {
+      const keep = s.subscriptions.filter((x) => x.status === 'active' && x.last_used_days_ago < 15);
+      const watch = s.subscriptions.filter((x) => x.status === 'active' && x.last_used_days_ago >= 15 && x.last_used_days_ago < 40);
+      const kill = s.subscriptions.filter((x) => x.status === 'cancelled' || x.last_used_days_ago >= 40);
+      const impulses = s.transactions.filter((t) => /late night|impulse|sweater|overage/i.test(t.notes + ' ' + t.merchant));
+      const impulseTotal = impulses.reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const kCard = (sub) => `
+        <div class="kanban-card">
+          <div style="font-weight:800; font-size:11px; margin-bottom:2px;">${esc(sub.name.split(' ')[0])}</div>
+          <div style="font-size:10px; color:var(--muted); margin-bottom:5px;">${fmt(sub.amount)} · ${sub.last_used_days_ago}d</div>
+          <button class="${sub.status === 'active' ? 'danger' : 'ok'}" style="width:100%; padding:4px; font-size:10px;" data-toggle-sub="${esc(sub.id)}">
+            ${sub.status === 'active' ? 'Cut →' : '← Keep'}
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="card" style="background:linear-gradient(135deg, rgba(244,114,182,0.22), rgba(139,92,246,0.18));">
+          <div class="section-title" style="color:#fbcfe8">
+            <span>⚡ KANBAN TRIAGE BOARD (DIVERGED FROM FORK A)</span>
+            <span>3 LANES</span>
+          </div>
+          <div class="kanban-grid">
+            <div class="kanban-col">
+              <div class="section-title" style="color:#34d399; margin-bottom:5px;">KEEP (${keep.length})</div>
+              ${keep.map(kCard).join('')}
+            </div>
+            <div class="kanban-col">
+              <div class="section-title" style="color:#fbbf24; margin-bottom:5px;">WATCH (${watch.length})</div>
+              ${watch.map(kCard).join('')}
+            </div>
+            <div class="kanban-col">
+              <div class="section-title" style="color:#fb7185; margin-bottom:5px;">KILL (${kill.length})</div>
+              ${kill.map(kCard).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span style="color:#f472b6">🌙 IMPULSE & LEAK SPEND RADAR</span>
+            <strong style="color:#f472b6">${fmt(impulseTotal)} flagged</strong>
+          </div>
+          ${impulses.map((t) => {
+            const w = Math.min(100, Math.round((t.amount / 80) * 100));
+            return `
+              <div style="margin-bottom:7px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px;">
+                  <strong>${esc(t.clean_name)}</strong>
+                  <span style="color:#f472b6; font-weight:800;">${fmt(t.amount)}</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${w}%; background:linear-gradient(90deg, #f472b6, #fbbf24)"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${renderSavingsGoalsCompact(s)}
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 4: 31-DAY VISUAL BILLING CALENDAR (Fork B — Calendar Wave!)
+       ===================================================================== */
+    function renderCalendarPlanner(s) {
+      const byDay = {};
+      let firstHalf = 0;
+      let secondHalf = 0;
+      for (const sub of s.subscriptions) {
+        if (sub.status !== 'active') continue;
+        byDay[sub.billing_day] = byDay[sub.billing_day] || [];
+        byDay[sub.billing_day].push(sub);
+        if (sub.billing_day <= 15) firstHalf += Number(sub.amount);
+        else secondHalf += Number(sub.amount);
+      }
+
+      let cells = '';
+      for (let d = 1; d <= 31; d++) {
+        const list = byDay[d] || [];
+        const dayTotal = list.reduce((sum, x) => sum + Number(x.amount), 0);
+        const cls = dayTotal >= 50 ? 'hit-high' : dayTotal > 0 ? 'hit-med' : '';
+        cells += `
+          <div class="cal-day ${cls}">
+            <div class="cal-num">${d}</div>
+            ${list.map((x) => `<div class="cal-chip">${esc(x.name.split(' ')[0])} $${Math.round(x.amount)}</div>`).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="cal-header-wave">
+          <div style="font-size:10px; font-weight:800; opacity:0.9;">📅 MONTHLY CASHFLOW RENEWAL WAVES</div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px; gap:10px;">
+            <div>
+              <div style="font-size:10px; opacity:0.85;">DAYS 1–15 CRUNCH</div>
+              <div style="font-size:20px; font-weight:900;">${fmt(firstHalf)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px; opacity:0.85;">DAYS 16–31 WAVE</div>
+              <div style="font-size:20px; font-weight:900;">${fmt(secondHalf)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>31-DAY BILLING HEATMAP</span><span style="color:#fb923c">RED = $50+ HIT</span></div>
+          <div class="cal-grid">${cells}</div>
+        </div>
+
+        ${renderSavingsGoalsCompact(s)}
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 5: HACK-MAS UGLY SWEATER ROAST (Fork B — Bonus Track!)
+       ===================================================================== */
+    function renderUglySweater(s) {
+      return `
+        <div class="sweater-hero">
+          <div style="font-size:16px; font-weight:900;">🎅 SANTA'S NAUGHTY BUDGET ROAST 🎄</div>
+          <div style="font-size:12px; margin-top:4px;">
+            HO-HO-NO! You burned <strong>${fmt(s.metrics.totalSpend)}</strong> this month and kept
+            <strong>${s.metrics.zombieSubsCount} ZOMBIE SUBS</strong> glowing like tangled porch lights!
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="color:#fde047;"><span>🪨 NAUGHTY VS. 🎁 NICE STOCKINGS</span></div>
+          ${s.subscriptions.map((sub) => `
+            <div class="row-item">
+              <div>
+                <strong>${sub.last_used_days_ago >= 30 ? '🪨 COAL:' : '🎁 NICE:'} ${esc(sub.name)}</strong>
+                <div style="font-size:10.5px; color:#fde047;">${fmt(sub.amount)}/mo · idle ${sub.last_used_days_ago} days</div>
+              </div>
+              <button class="${sub.status === 'active' ? 'danger' : 'ok'}" data-toggle-sub="${esc(sub.id)}">
+                ${sub.status === 'active' ? 'Yeet It!' : 'Re-Gift'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        ${renderSavingsGoalsCompact(s)}
+      `;
+    }
+
+    // Sub-tab switching
+    document.querySelectorAll('.sub-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sub = btn.dataset.sub;
+        document.querySelectorAll('.sub-tab').forEach((b) => b.classList.toggle('active', b.dataset.sub === sub));
+        for (const name of ['hero', 'search', 'add', 'schema']) {
+          document.getElementById('panel-' + name).style.display = name === sub ? 'flex' : 'none';
+        }
+      });
+    });
+
+    async function doSearch(q) {
+      const box = document.getElementById('searchResults');
+      if (!q.trim()) { box.innerHTML = ''; return; }
+      box.innerHTML = '<div style="color:var(--muted); font-size:11px;">Querying Pinecone 2026-10 Documents API (RRF)...</div>';
+      const res = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: q })
+      });
+      const data = await res.json();
+      if (!data.hits?.length) {
+        box.innerHTML = '<div style="color:var(--muted); font-size:11px;">No hybrid matches found.</div>';
+        return;
+      }
+      box.innerHTML = data.hits.slice(0, 5).map((h) => `
+        <div class="search-hit">
+          <div style="display:flex; justify-content:space-between; gap:6px;">
+            <strong>${esc(h.fields?.merchant || h._id)}</strong>
+            <span style="color:var(--accent); font-family:monospace; font-size:10px;">
+              ${data.remoteUsed ? '☁️ ' : ''}RRF ${h._score}
+            </span>
+          </div>
+          <div style="color:var(--muted); font-size:10.5px; margin-top:2px;">${esc(h.fields?.content || h.fields?.body || '')}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => doSearch(document.getElementById('searchInput').value));
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSearch(e.target.value);
+    });
+    document.querySelectorAll('.chip[data-q]').forEach((el) => {
+      el.addEventListener('click', () => {
+        document.getElementById('searchInput').value = el.dataset.q;
+        doSearch(el.dataset.q);
+      });
+    });
+
+    document.getElementById('addTxForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('txName').value.trim();
+      const category = document.getElementById('txCat').value;
+      const amount = parseFloat(document.getElementById('txAmt').value);
+      if (!name || Number.isNaN(amount)) return;
+      await fetch('/api/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          clean_name: name,
+          merchant: name.toUpperCase().replace(/\s+/g, '*') + '*LIVE',
+          category,
+          amount,
+          notes: 'Added live inside isolated Sprite universe'
+        })
+      });
+      document.getElementById('txName').value = '';
+      document.getElementById('txAmt').value = '';
+      await fetchState();
+    });
+
+    fetchState();
+  </script>
+</body>
+</html>

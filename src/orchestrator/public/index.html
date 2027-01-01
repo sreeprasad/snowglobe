@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b16" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Snowglobe · 3-Universe Live Sprites + Pinecone Swarm Board</title>
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0d1527;
+      --surface-2: #131e36;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #11203d 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Optional Global Ugly Sweater Mode for Hack-mas bonus! */
+    body.global-sweater {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      background-color: #14532d;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(220,38,38,0.3) 0 14px, transparent 14px 28px),
+        repeating-linear-gradient(-45deg, rgba(250,204,21,0.2) 0 12px, transparent 12px 24px);
+    }
+    body.global-sweater .topbar,
+    body.global-sweater .prompt-panel,
+    body.global-sweater .universe-card,
+    body.global-sweater .proof-panel {
+      border: 2px dashed #facc15;
+      background: rgba(18, 42, 26, 0.94);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(13, 21, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), #818cf8);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .main {
+      padding: 14px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .prompt-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .prompt-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .prompt-row input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .prompt-row input:focus { border-color: var(--cyan); }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #6366f1);
+      color: #04101f;
+    }
+    .btn-promote {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .preset-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .preset-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .preset-chip:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .divergence-strip {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(52,211,153,0.12), rgba(244,114,182,0.12));
+      border: 1px solid rgba(56,189,248,0.28);
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .divergence-strip.visible { display: flex; }
+
+    /* Mobile-first swipe switcher (Wisp style!) */
+    .mobile-tabs {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mobile-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .mobile-tab.active {
+      color: var(--text);
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* 3-Universe Live Stage */
+    .universes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 620px;
+    }
+
+    @media (max-width: 1080px) {
+      .mobile-tabs { display: grid; }
+      .universes-grid { grid-template-columns: 1fr; }
+      .universe-card:not(.mobile-active) { display: none; }
+    }
+
+    .universe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 620px;
+    }
+    .universe-card.base { border-top: 3px solid var(--cyan); }
+    .universe-card.fork-a { border-top: 3px solid var(--emerald); }
+    .universe-card.fork-b { border-top: 3px solid var(--pink); }
+
+    .u-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(19, 30, 54, 0.6);
+    }
+    .u-title {
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .u-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .u-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .u-link {
+      font-size: 11px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .u-body {
+      flex: 1;
+      position: relative;
+      background: #0b1120;
+      display: flex;
+    }
+    .u-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 570px;
+      border: none;
+      background: #0b1120;
+    }
+    .u-placeholder {
+      margin: auto;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      max-width: 300px;
+    }
+    .u-placeholder strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Proof Panel: Pinecone Swarm Board + Semantic VM Reflog */
+    .proof-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .proof-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(19, 30, 54, 0.55);
+    }
+    .tab-btns { display: flex; gap: 6px; }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .ns-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+    }
+    .ns-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .proof-content {
+      padding: 12px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+    .event-row {
+      display: grid;
+      grid-template-columns: 74px 122px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+    @media (max-width: 720px) {
+      .event-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+    .sp-tag {
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 10px;
+    }
+    .sp-base { background: rgba(56,189,248,0.16); color: var(--cyan); }
+    .sp-fork-a { background: rgba(52,211,153,0.16); color: var(--emerald); }
+    .sp-fork-b { background: rgba(244,114,182,0.16); color: var(--pink); }
+
+    .reflog-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">❄️</div>
+      <div>
+        <h1>Snowglobe · Live Multiverse Budget Sprites</h1>
+        <p>3 Real Forked Linux + SQLite Universes coordinated via Pinecone 2026-10 Documents API</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span><span id="spriteCountBadge">1 / 3 Free-Plan Sprites</span></span>
+      <span class="badge" id="connectorBadge">🔌 Pinecone 2026-10 · 0 Keys on VM</span>
+      <button class="btn-ghost" id="sweaterToggleBtn">🎄 Ugly Sweater Mode</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="prompt-panel">
+      <div class="prompt-row">
+        <input id="promptInput" placeholder="Describe how to evolve your live Budget & Subscription Tracker across 2 parallel forked Sprites..." />
+        <button class="btn-primary" id="forkBtn">⚡ Checkpoint & Fork 3 Live Universes</button>
+        <button class="btn-ghost" id="manualCkptBtn">📸 Checkpoint Now</button>
+      </div>
+      <div class="presets">
+        <span class="preset-label">1-Click Judge Demos:</span>
+        <span class="preset-chip" data-prompt="Audit zombie subscriptions unused for 30+ days and add a SQLite savings goals tracker">🕵️ Audit Zombie Subs + SQLite Savings Goals</span>
+        <span class="preset-chip" data-prompt="Build a 31-day billing calendar to visualize renewal spikes and paycheck crunches">📅 31-Day Billing Calendar + Cash Waves</span>
+        <span class="preset-chip" data-prompt="Turn on gloriously tacky Hack-mas Ugly Sweater Mode and roast my December impulse spending">🎄 Hack-mas Ugly Sweater Roast</span>
+      </div>
+      <div class="divergence-strip" id="divergenceStrip"></div>
+    </section>
+
+    <!-- Mobile swipe tabs (shown on phones/narrow screens) -->
+    <div class="mobile-tabs" id="mobileTabs">
+      <div class="mobile-tab active" data-slot="base">1 · Current</div>
+      <div class="mobile-tab" data-slot="fork-a">2 · Fork A (CFO)</div>
+      <div class="mobile-tab" data-slot="fork-b">3 · Fork B (Bold)</div>
+    </div>
+
+    <!-- 3 Live Sprites Stage -->
+    <section class="universes-grid">
+      <!-- Universe 1: Base -->
+      <article class="universe-card base mobile-active" data-slot-card="base">
+        <div class="u-head">
+          <div>
+            <div class="u-title">1 · Current Reality <span style="color:var(--cyan); font-size:11px;">(Base Sprite)</span></div>
+            <div class="u-meta" id="meta-base">booting...</div>
+          </div>
+          <div class="u-actions">
+            <a class="u-link" id="link-base" href="#" target="_blank" rel="noreferrer">Open ↗</a>
+          </div>
+        </div>
+        <div class="u-body" id="body-base">
+          <div class="u-placeholder"><strong>Booting Base Sprite...</strong></div>
+        </div>
+      </article>
+
+      <!-- Universe 2: Fork A -->
+      <article class="universe-card fork-a" data-slot-card="fork-a">
+        <div class="u-head">
+          <div>
+            <div class="u-title">2 · Fork A <span style="color:var(--emerald); font-size:11px;">(Pragmatic CFO)</span></div>
+            <div class="u-meta" id="meta-fork-a">idle · awaiting fork</div>
+          </div>
+          <div class="u-actions">
+            <a class="u-link" id="link-fork-a" href="#" target="_blank" rel="noreferrer" style="display:none">Open ↗</a>
+            <button class="btn-promote" id="promote-a" style="display:none">★ Promote Winner</button>
+          </div>
+        </div>
+        <div class="u-body" id="body-fork-a">
+          <div class="u-placeholder">
+            <strong>Ready to Fork Sprite 2</strong>
+            Click a 1-Click Demo above to checkpoint Sprite 1's live SQLite DB and spawn Fork A (Pragmatic CFO) in parallel.
+          </div>
+        </div>
+      </article>
+
+      <!-- Universe 3: Fork B -->
+      <article class="universe-card fork-b" data-slot-card="fork-b">
+        <div class="u-head">
+          <div>
+            <div class="u-title">3 · Fork B <span style="color:var(--pink); font-size:11px;">(Diverged Wildcard)</span></div>
+            <div class="u-meta" id="meta-fork-b">idle · awaiting fork</div>
+          </div>
+          <div class="u-actions">
+            <a class="u-link" id="link-fork-b" href="#" target="_blank" rel="noreferrer" style="display:none">Open ↗</a>
+            <button class="btn-promote" id="promote-b" style="display:none">★ Promote Winner</button>
+          </div>
+        </div>
+        <div class="u-body" id="body-fork-b">
+          <div class="u-placeholder">
+            <strong>Ready to Fork Sprite 3</strong>
+            Fork B reads Fork A's verified SQL fix from Pinecone <code>ns:global-board</code> and forces vector divergence so it never duplicates Fork A!
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Live Proof Console -->
+    <section class="proof-panel">
+      <div class="proof-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" data-proof-tab="swarm">🧠 Pinecone 2026-10 Swarm Message Board</button>
+          <button class="tab-btn" data-proof-tab="reflog">⏪ Semantic VM Checkpoint Reflog</button>
+        </div>
+        <div class="ns-pills" id="nsPills"></div>
+      </div>
+
+      <div class="proof-content" id="tab-swarm">
+        <div id="swarmEvents"></div>
+      </div>
+
+      <div class="proof-content" id="tab-reflog" style="display:none">
+        <div class="prompt-row" style="margin-bottom:10px;">
+          <input id="reflogInput" placeholder='Search VM checkpoints by vibe or SQL column (e.g. "original baseline", "savings_goals", "calendar")...' />
+          <button class="btn-ghost" id="reflogSearchBtn">Hybrid RRF Search</button>
+        </div>
+        <div id="reflogList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let appStatus = null;
+    let eventsList = [];
+    let iframeUrls = { base: null, 'fork-a': null, 'fork-b': null };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function refreshStatus(forceReloadIframes = false) {
+      const res = await fetch('/api/status');
+      appStatus = await res.json();
+      if (appStatus.pinecone?.recentEvents?.length) {
+        eventsList = appStatus.pinecone.recentEvents;
+      }
+      renderAll(forceReloadIframes);
+    }
+
+    function renderAll(forceReloadIframes = false) {
+      if (!appStatus) return;
+      const sp = appStatus.sprites;
+      const pc = appStatus.pinecone;
+
+      document.getElementById('spriteCountBadge').textContent =
+        `${sp.activeSpriteCount} / ${sp.maxFreePlanSprites} Free-Plan Sprites (${sp.mode})`;
+
+      const conn = pc.connection || {};
+      document.getElementById('connectorBadge').textContent =
+        conn.mode === 'sprites-connector'
+          ? '🔌 Pinecone 2026-10 Connector · 0 Secrets on VM'
+          : conn.mode === 'direct-api'
+            ? `🔌 Pinecone 2026-10 Cloud (${conn.indexName})`
+            : '🧪 Pinecone 2026-10 Hybrid RRF Local Sim · 0 Keys on VM';
+
+      // Render 3 universe slots
+      for (const slot of ['base', 'fork-a', 'fork-b']) {
+        const info = sp.slots[slot];
+        const metaEl = document.getElementById('meta-' + slot);
+        const linkEl = document.getElementById('link-' + slot);
+        const bodyEl = document.getElementById('body-' + slot);
+
+        if (info.status === 'running' && info.url) {
+          const latencyTag = info.forkLatencyMs ? ` · forked in ${info.forkLatencyMs}ms` : '';
+          const ckptTag = info.checkpointId ? ` · ${info.checkpointId}` : '';
+          metaEl.textContent = `RUNNING · ${info.url}${ckptTag}${latencyTag}`;
+          linkEl.href = info.url;
+          linkEl.style.display = 'inline';
+
+          if (slot !== 'base') {
+            document.getElementById(slot === 'fork-a' ? 'promote-a' : 'promote-b').style.display = 'inline-block';
+          }
+
+          const bustUrl = info.url + '?t=' + encodeURIComponent(info.updatedAt || Date.now());
+          if (forceReloadIframes || iframeUrls[slot] !== bustUrl) {
+            iframeUrls[slot] = bustUrl;
+            bodyEl.innerHTML = `<iframe src="${esc(bustUrl)}" title="${esc(slot)}"></iframe>`;
+          }
+        }
+      }
+
+      // Divergence strip
+      const run = appStatus.lastRun;
+      const dStrip = document.getElementById('divergenceStrip');
+      if (run?.divergence) {
+        dStrip.classList.add('visible');
+        dStrip.innerHTML = `
+          <div>
+            <strong>🧠 Pinecone Swarm Coordination:</strong>
+            <code>fork-b</code> adopted <code>fork-a</code>'s verified SQLite fix from <code>ns:global-board</code>
+            &amp; forced UX divergence (cosine similarity <strong>${run.divergence.overlapBefore} → ${run.divergence.overlapAfter}</strong>:
+            <code>${esc(run.divergence.forkALayout)}</code> vs <code>${esc(run.divergence.forkBLayout)}</code>)
+          </div>
+          <span style="font-size:11px; color:var(--muted)">checkpoint ${esc(run.checkpointId)}</span>
+        `;
+      }
+
+      // Namespace counts
+      const ns = pc.namespaces || {};
+      document.getElementById('nsPills').innerHTML = Object.entries(ns)
+        .map(([k, v]) => `<span class="ns-pill">ns:${esc(k)} (${v})</span>`)
+        .join('') || '<span class="ns-pill">initializing namespaces...</span>';
+
+      renderEvents();
+      renderReflog(sp.checkpoints || []);
+    }
+
+    function renderEvents() {
+      const el = document.getElementById('swarmEvents');
+      if (!eventsList.length) {
+        el.innerHTML = '<div style="color:var(--muted); font-size:12px;">Waiting for Pinecone Swarm Board events...</div>';
+        return;
+      }
+      el.innerHTML = [...eventsList].reverse().map((e) => {
+        const spClass = e.sprite === 'fork-a' ? 'sp-fork-a' : e.sprite === 'fork-b' ? 'sp-fork-b' : 'sp-base';
+        return `
+          <div class="event-row">
+            <span class="sp-tag ${spClass}">${esc(e.sprite || 'base')}</span>
+            <span style="color:var(--amber)">${esc(e.op)}</span>
+            <span>${e.remoteUsed ? '☁️ ' : ''}${esc(e.summary)}${e.remoteError ? ` <span style="color:var(--red)">(${esc(e.remoteError.slice(0, 70))})</span>` : ''}</span>
+            <span style="color:var(--muted)">${e.latencyMs ?? 0}ms</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderReflog(checkpoints, scoredHits = null) {
+      const listEl = document.getElementById('reflogList');
+      const items = scoredHits
+        ? scoredHits.map((h) => ({
+            id: h.fields?.checkpoint_id || h._id.replace(/^ckpt_/, ''),
+            comment: h.fields?.content || h.fields?.body || '',
+            layout: h.fields?.layout || 'snapshot',
+            score: h._score
+          }))
+        : checkpoints.map((c) => ({
+            id: c.id,
+            comment: `${c.variantLabel} · ${c.comment}`,
+            layout: c.layout,
+            createdAt: c.createdAt,
+            latencyMs: c.latencyMs
+          }));
+
+      if (!items.length) {
+        listEl.innerHTML = '<div style="color:var(--muted); font-size:12px;">No checkpoints found.</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map((c) => `
+        <div class="reflog-row">
+          <div>
+            <div style="font-weight:800; font-size:12.5px;">
+              <code>${esc(c.id)}</code> · <span style="color:var(--cyan)">${esc(c.layout)}</span>
+              ${c.score !== undefined ? `<span style="color:var(--emerald); font-size:11px; margin-left:6px;">RRF score: ${c.score}</span>` : ''}
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(c.comment)}</div>
+          </div>
+          <button class="btn-ghost" data-restore-id="${esc(c.id)}">⏪ Restore VM</button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-restore-id]').forEach((btn) => {
+        btn.addEventListener('click', () => restoreCheckpoint(btn.dataset.restoreId));
+      });
+    }
+
+    async function launchMultiverse(promptText) {
+      const btn = document.getElementById('forkBtn');
+      const prompt = (promptText ?? document.getElementById('promptInput').value).trim();
+      if (!prompt) return;
+      document.getElementById('promptInput').value = prompt;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Forking Sprites & Coordinating via Pinecone...';
+      try {
+        const res = await fetch('/api/fork-mutate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json();
+        if (!res.ok) alert(data.error || 'Fork failed');
+        await refreshStatus(true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Checkpoint & Fork 3 Live Universes';
+      }
+    }
+
+    async function promote(slot) {
+      const btn = document.getElementById(slot === 'fork-a' ? 'promote-a' : 'promote-b');
+      btn.disabled = true;
+      btn.textContent = 'Promoting...';
+      try {
+        await fetch('/api/promote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ winnerSlot: slot })
+        });
+        await refreshStatus(true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '★ Promote Winner';
+      }
+    }
+
+    async function restoreCheckpoint(checkpointId) {
+      await fetch('/api/restore', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ checkpointId })
+      });
+      await refreshStatus(true);
+    }
+
+    // Event bindings
+    document.getElementById('forkBtn').addEventListener('click', () => launchMultiverse());
+    document.getElementById('promptInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') launchMultiverse();
+    });
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => launchMultiverse(chip.dataset.prompt));
+    });
+    document.getElementById('manualCkptBtn').addEventListener('click', async () => {
+      await fetch('/api/checkpoint', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ comment: 'Manual user checkpoint' })
+      });
+      await refreshStatus(false);
+    });
+
+    document.getElementById('promote-a').addEventListener('click', () => promote('fork-a'));
+    document.getElementById('promote-b').addEventListener('click', () => promote('fork-b'));
+
+    document.getElementById('sweaterToggleBtn').addEventListener('click', () => {
+      document.body.classList.toggle('global-sweater');
+    });
+
+    // Mobile tab switcher
+    document.querySelectorAll('.mobile-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const slot = tab.dataset.slot;
+        document.querySelectorAll('.mobile-tab').forEach((t) => t.classList.toggle('active', t.dataset.slot === slot));
+        document.querySelectorAll('.universe-card').forEach((c) => c.classList.toggle('mobile-active', c.dataset.slotCard === slot));
+      });
+    });
+
+    // Proof tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.proofTab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.proofTab === target));
+        document.getElementById('tab-swarm').style.display = target === 'swarm' ? 'block' : 'none';
+        document.getElementById('tab-reflog').style.display = target === 'reflog' ? 'block' : 'none';
+      });
+    });
+
+    // Semantic Reflog Search
+    async function searchReflog() {
+      const q = document.getElementById('reflogInput').value.trim();
+      if (!q) {
+        renderReflog(appStatus?.sprites?.checkpoints || []);
+        return;
+      }
+      const res = await fetch('/api/reflog/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: q })
+      });
+      const data = await res.json();
+      renderReflog([], data.hits || []);
+    }
+    document.getElementById('reflogSearchBtn').addEventListener('click', searchReflog);
+    document.getElementById('reflogInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchReflog();
+    });
+
+    // Live SSE stream for Pinecone Swarm Board!
+    const es = new EventSource('/api/events');
+    es.addEventListener('pinecone', (e) => {
+      try {
+        eventsList.push(JSON.parse(e.data));
+        if (eventsList.length > 60) eventsList.shift();
+        renderEvents();
+      } catch {}
+    });
+    es.addEventListener('status', () => refreshStatus(false));
+
+    refreshStatus(true);
+  </script>
+</body>
+</html>

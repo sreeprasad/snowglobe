@@ -1,0 +1,9 @@
+{
+  "name": "Snowglobe — Live Multiverse Budget Sprites",
+  "short_name": "Snowglobe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#38bdf8",
+  "description": "3-Universe Self-Mutating Budget & Subscription Tracker powered by Fly.io Sprites + Pinecone 2026-10 Documents API Swarm Board"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "snowglobe",
+  "version": "1.0.0",
+  "description": "Snowglobe — 3-Universe Self-Mutating Personal Budget & Subscription Tracker on Fly.io Sprites + Pinecone Documents API Swarm Board",
+  "type": "module",
+  "scripts": {
+    "dev": "node --no-warnings src/orchestrator/server.mjs",
+    "budget": "node --no-warnings src/budget-app/server.mjs",
+    "setup:pinecone": "node --no-warnings scripts/setup-pinecone.mjs",
+    "deploy:sprites": "bash scripts/deploy-sprites.sh"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
